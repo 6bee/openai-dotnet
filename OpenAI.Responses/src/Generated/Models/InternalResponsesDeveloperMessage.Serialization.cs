@@ -153,6 +153,11 @@ namespace OpenAI.Responses
                 }
                 if (prop.NameEquals("content"u8))
                 {
+                    if (prop.Value.ValueKind is JsonValueKind.String)
+                    {
+                        internalContent = [InternalItemContentInputText.CreateInputTextPart(prop.Value.GetString())];
+                        continue;
+                    }
                     List<ResponseContentPart> array = new List<ResponseContentPart>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
